@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
-#include <span>
-#include <random>
+#include <iomanip>
+#include <utility>
 #include <chrono>
 #include "RandomArray.h"
 #include "PrintArray.h"
@@ -34,22 +34,31 @@ void selectionSort(vector<int> &array){
 
 int main(){
 
-    int size;
-    cout << "Enter size of random array: " << endl;
-    cin >> size;
+    vector<int> sizes = {100, 250, 500, 1000, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000, 25000, 30000, 45000, 50000, 55000, 60000};
 
-    vector<int> array = generateRandomArray(size);
+    // Stores the time takes to solve corresponding to its respective input array size
+    vector<pair<int, double>> results;
 
-    // Start timing directly before and after calling the selection sort algorithm
-    auto start = chrono::steady_clock::now();
+    //loop through sizes to create and sort an array for each given size
+    for(const int& size : sizes){
 
-    selectionSort(array);
+        vector<int> array = generateRandomArray(size);
 
-    // End timer and calculate the difference 
-    auto end = chrono::steady_clock::now();
-    chrono::duration<double, milli> elapsedTime = end - start;
+        // Start timing directly before and after calling the selection sort algorithm
+        auto start = chrono::steady_clock::now();
 
-    cout << endl << elapsedTime;
-   
+        selectionSort(array);
+
+        // End timer and calculate the difference 
+        auto end = chrono::steady_clock::now();
+        chrono::duration<double, milli> elapsedTime = end - start;
+
+        // Keep track of results in the results array
+        
+        // Print times 
+        cout << left << std::setw(12) << size 
+             << fixed << std::setprecision(4) << elapsedTime << endl;
+    }
+    
     return 0;
 }

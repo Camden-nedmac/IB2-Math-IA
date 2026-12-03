@@ -1,7 +1,5 @@
 #include <iostream>
 #include <vector>
-#include <span>
-#include <random>
 #include <chrono>
 #include "RandomArray.h"
 #include "PrintArray.h"
@@ -30,7 +28,7 @@ int main(){
     cin >> size;
 
     vector<int> array = generateRandomArray(size);
-
+    printArray(span{array});
     // Start timing directly before and after calling the selection sort algorithm
     auto start = chrono::steady_clock::now();
     
