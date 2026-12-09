@@ -28,7 +28,7 @@ int main(){
     cin >> size;
 
     vector<int> array = generateRandomArray(size);
-    printArray(span{array});
+    printArray(array);
     // Start timing directly before and after calling the selection sort algorithm
     auto start = chrono::steady_clock::now();
     
